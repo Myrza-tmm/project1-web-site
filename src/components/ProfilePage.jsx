@@ -1,7 +1,6 @@
 import React from 'react';
 
-export default function Profile({ onBack, onLogout }) {
-  // Кірген адамды оқу
+export default function Profile({ onBack, onLogout, onPersonalInfo, onNotifications, onSettings, onHelp }) {
   const user = JSON.parse(localStorage.getItem('user') || 'null');
 
   const handleLogout = () => {
@@ -59,8 +58,6 @@ export default function Profile({ onBack, onLogout }) {
           boxShadow: '0 15px 50px rgba(168,17,218,0.12)',
         }}>
 
-          {/* АРТҚА ҚАЙТУ */}
-
           <button
             onClick={onBack}
             style={{
@@ -80,8 +77,6 @@ export default function Profile({ onBack, onLogout }) {
           >
             ←
           </button>
-
-          {/* ПРОФИЛЬ */}
 
           <div style={{
             display: 'flex',
@@ -148,8 +143,6 @@ export default function Profile({ onBack, onLogout }) {
 
           </div>
 
-          {/* МӘЗІР ТАҚЫРЫБЫ */}
-
           <h3 style={{
             color: '#1B1923',
             fontSize: 19,
@@ -159,15 +152,13 @@ export default function Profile({ onBack, onLogout }) {
             Жеке кабинет
           </h3>
 
-          {/* МӘЗІР */}
-
           <div style={{
             border: '1px solid #F1EAF4',
             borderRadius: 18,
             overflow: 'hidden',
           }}>
 
-            <div style={menuItemStyle}>
+            <div onClick={onPersonalInfo} style={menuItemStyle}>
               <div style={iconStyle}>👤</div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 600 }}>
@@ -186,7 +177,7 @@ export default function Profile({ onBack, onLogout }) {
               </span>
             </div>
 
-            <div style={menuItemStyle}>
+            <div onClick={onNotifications} style={menuItemStyle}>
               <div style={iconStyle}>🔔</div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 600 }}>
@@ -205,7 +196,7 @@ export default function Profile({ onBack, onLogout }) {
               </span>
             </div>
 
-            <div style={menuItemStyle}>
+            <div onClick={onSettings} style={menuItemStyle}>
               <div style={iconStyle}>⚙️</div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 600 }}>
@@ -224,7 +215,7 @@ export default function Profile({ onBack, onLogout }) {
               </span>
             </div>
 
-            <div style={{
+            <div onClick={onHelp} style={{
               ...menuItemStyle,
               borderBottom: 'none',
             }}>
@@ -247,8 +238,6 @@ export default function Profile({ onBack, onLogout }) {
             </div>
 
           </div>
-
-          {/* ШЫҒУ */}
 
           <button
             onClick={handleLogout}

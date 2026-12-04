@@ -147,7 +147,7 @@ export default function Register({ onBack, onContinue }) {
         boxShadow: '0 15px 50px rgba(168,17,218,0.12)',
       }}>
 
-        {/* СОЛ ЖАҚ БӨЛІК */}
+        
 
         <div style={{
           background: 'linear-gradient(135deg, #A811DA, #7900A8)',
@@ -209,7 +209,7 @@ export default function Register({ onBack, onContinue }) {
 
         </div>
 
-        {/* ОҢ ЖАҚ БӨЛІК */}
+        
 
         <div style={{
           display: 'flex',
@@ -242,7 +242,7 @@ export default function Register({ onBack, onContinue }) {
               👤
             </div>
 
-            {/* ТАҚЫРЫП */}
+            
 
             <h2 style={{
               color: '#1B1923',
@@ -324,7 +324,7 @@ export default function Register({ onBack, onContinue }) {
               </button>
             </div>
 
-            {/* КЕЛІСІМ */}
+            
 
             <div style={{
               display: 'flex',
@@ -373,7 +373,7 @@ export default function Register({ onBack, onContinue }) {
 
             </div>
 
-            {/* ТІРКЕЛУ БАТЫРМАСЫ */}
+            
 
             <button
               onClick={handleContinue}
@@ -396,7 +396,7 @@ export default function Register({ onBack, onContinue }) {
               Жалғастыру →
             </button>
 
-            {/* КІРУГЕ ҚАЙТУ */}
+            
 
             <p style={{
               textAlign: 'center',

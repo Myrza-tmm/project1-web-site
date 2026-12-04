@@ -35,7 +35,7 @@ export default function SelectCity({ onBack, onContinue }) {
       fontFamily: 'Arial, sans-serif',
     }}>
 
-      {/* НЕГІЗГІ БӨЛІК */}
+      
 
       <div style={{
         minHeight: 'calc(100vh - 60px)',
@@ -54,7 +54,7 @@ export default function SelectCity({ onBack, onContinue }) {
           boxShadow: '0 15px 50px rgba(168,17,218,0.12)',
         }}>
 
-          {/* АРТҚА ҚАЙТУ */}
+          
 
           <button
             onClick={onBack}
@@ -76,7 +76,7 @@ export default function SelectCity({ onBack, onContinue }) {
             ←
           </button>
 
-          {/* ТАҚЫРЫП */}
+          
 
           <h1 style={{
             color: '#1B1923',
@@ -143,7 +143,7 @@ export default function SelectCity({ onBack, onContinue }) {
 
             </div>
 
-            {/* ҚАЛАЛАР ТІЗІМІ */}
+            
 
             {isOpen && (
               <div style={{
@@ -195,7 +195,7 @@ export default function SelectCity({ onBack, onContinue }) {
 
           </div>
 
-          {/* ТАҢДАЛҒАН ҚАЛА */}
+          
 
           {name && (
             <div style={{
@@ -229,7 +229,7 @@ export default function SelectCity({ onBack, onContinue }) {
             </div>
           )}
 
-          {/* ЖАЛҒАСТЫРУ */}
+          
 
           <button
             onClick={() => {

@@ -13,7 +13,7 @@ export default function NumberVerification({
 
   const isCodeComplete = code.every(value => value !== '');
 
-  // Код енгізу
+  
   const handleChange = (text, index) => {
     const value = text.replace(/[^0-9]/g, '').slice(-1);
 
@@ -28,7 +28,7 @@ export default function NumberVerification({
     }
   };
 
-  // Пернетақтаны басқару
+  
   const handleKeyDown = (event, index) => {
     if (
       event.key === 'Backspace' &&
@@ -39,7 +39,7 @@ export default function NumberVerification({
     }
   };
 
-  // Таймер
+  
   useEffect(() => {
     if (seconds <= 0) return;
 
@@ -50,7 +50,7 @@ export default function NumberVerification({
     return () => clearTimeout(timer);
   }, [seconds]);
 
-  // Кодты қайта сұрау
+  
   const handleResendCode = () => {
     if (seconds > 0) return;
 
@@ -60,7 +60,7 @@ export default function NumberVerification({
 
     inputRefs.current[0]?.focus();
 
-    // Нақты SMS жіберу қызметін осы жерге қосу керек
+    
   };
 
   return (
@@ -86,7 +86,7 @@ export default function NumberVerification({
         boxShadow: '0 15px 50px rgba(168,17,218,0.12)',
       }}>
 
-        {/* АРТҚА ҚАЙТУ */}
+        
 
         <button
           onClick={onBack}
@@ -108,7 +108,7 @@ export default function NumberVerification({
           ←
         </button>
 
-        {/* БЕЛГІШЕ */}
+        
 
         <div style={{
           width: 85,
@@ -125,7 +125,7 @@ export default function NumberVerification({
           📩
         </div>
 
-        {/* ТАҚЫРЫП */}
+        
 
         <h1 style={{
           fontSize: 32,
@@ -146,7 +146,7 @@ export default function NumberVerification({
           4 таңбалы растау кодын енгізіңіз.
         </p>
 
-        {/* КОД ЕНГІЗУ */}
+        
 
         <label style={{
           display: 'block',
@@ -202,7 +202,7 @@ export default function NumberVerification({
 
         </div>
 
-        {/* ЖАЛҒАСТЫРУ */}
+        
 
         <button
           onClick={onContinue}
@@ -226,7 +226,7 @@ export default function NumberVerification({
           Жалғастыру →
         </button>
 
-        {/* КОДТЫ ҚАЙТА СҰРАУ */}
+        
 
         <button
           onClick={handleResendCode}
@@ -252,7 +252,7 @@ export default function NumberVerification({
             : '↻ Кодты қайта сұрау'}
         </button>
 
-        {/* ХАБАРЛАМА */}
+        
 
         {message && (
           <p style={{
@@ -265,7 +265,7 @@ export default function NumberVerification({
           </p>
         )}
 
-        {/* ТӨМЕНГІ ЖАЗУ */}
+        
 
         <p style={{
           textAlign: 'center',

@@ -1,14 +1,21 @@
-
 import React from 'react';
 
 const services = [
-  { name: 'GPA калькуляторы', icon: '🧮', description: 'Орташа балды есептеу' },
-  { name: 'Сауалнамалар', icon: '📋', description: 'Сауалнамаларды толтыру' },
-  { name: 'Жатақхана', icon: '🏠', description: 'Жатақхана туралы ақпарат' },
-  { name: 'Анықтамалар', icon: '📄', description: 'Қажетті анықтамалар' },
+  { id: 'gpa', name: 'GPA калькуляторы', icon: '🧮', description: 'Орташа балды есептеу' },
+  { id: 'surveys', name: 'Сауалнамалар', icon: '📋', description: 'Сауалнамаларды толтыру' },
+  { id: 'dorm', name: 'Жатақхана', icon: '🏠', description: 'Жатақхана туралы ақпарат' },
+  { id: 'news', name: 'Анықтамалар', icon: '📄', description: 'Қажетті анықтамалар' },
 ];
 
-export default function Services({ onBack }) {
+export default function Services({ onBack, onGpa, onSurveys, onDorm, onNews }) {
+
+  const handleClick = (id) => {
+    if (id === 'gpa') onGpa();
+    if (id === 'surveys') onSurveys();
+    if (id === 'dorm') onDorm();
+    if (id === 'news') onNews();
+  };
+
   return (
     <div style={{
       minHeight: '100vh',
@@ -36,8 +43,6 @@ export default function Services({ onBack }) {
           boxShadow: '0 15px 50px rgba(168,17,218,0.12)',
         }}>
 
-          {/* АРТҚА ҚАЙТУ */}
-
           <button
             onClick={onBack}
             style={{
@@ -57,8 +62,6 @@ export default function Services({ onBack }) {
           >
             ←
           </button>
-
-          {/* ТАҚЫРЫП */}
 
           <div style={{
             width: 75,
@@ -93,14 +96,13 @@ export default function Services({ onBack }) {
             мүмкіндіктерді осы бөлімнен таба аласыз.
           </p>
 
-          {/* СЕРВИСТЕР */}
-
           <div className="services-grid">
 
             {services.map((s) => (
               <button
                 key={s.name}
                 type="button"
+                onClick={() => handleClick(s.id)}
                 style={{
                   minHeight: 190,
                   backgroundColor: '#FFFFFF',
@@ -175,8 +177,6 @@ export default function Services({ onBack }) {
 
         </div>
       </div>
-
-      {/* БЕЙІМДЕЛГЕН ДИЗАЙН */}
 
       <style>{`
         .services-grid {

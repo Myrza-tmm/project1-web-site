@@ -9,7 +9,7 @@ export default function Login({
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  // Телефон нөмірін форматтау
+  
   const formatPhone = (value) => {
     let digits = value.replace(/\D/g, '');
 
@@ -100,7 +100,7 @@ export default function Login({
         boxShadow: '0 15px 50px rgba(168,17,218,0.12)',
       }}>
 
-        {/* СОЛ ЖАҚ БӨЛІК */}
+        
 
         <div style={{
           background: 'linear-gradient(135deg, #A811DA, #7900A8)',
@@ -163,8 +163,7 @@ export default function Login({
 
         </div>
 
-        {/* ОҢ ЖАҚ БӨЛІК */}
-
+        
         <div style={{
           display: 'flex',
           flexDirection: 'column',
@@ -180,7 +179,7 @@ export default function Login({
             maxWidth: 430,
           }}>
 
-            {/* ТАҚЫРЫП */}
+            
 
             <h2 style={{
               color: '#1B1923',
@@ -244,7 +243,7 @@ export default function Login({
               </button>
             </div>
 
-            {/* ҚҰПИЯСӨЗДІ ҰМЫТУ */}
+            
 
             <p
               onClick={onForgetPassword}
@@ -261,7 +260,7 @@ export default function Login({
               Құпиясөзді ұмыттыңыз ба?
             </p>
 
-            {/* КІРУ */}
+            
 
             <button
               onClick={handleLogin}
@@ -283,7 +282,7 @@ export default function Login({
               Кіру →
             </button>
 
-            {/* ТІРКЕЛУ */}
+            
 
             <p style={{
               textAlign: 'center',
@@ -305,7 +304,7 @@ export default function Login({
               </span>
             </p>
 
-            {/* ТӨМЕНГІ ЖАЗУ */}
+            
 
             <p style={{
               textAlign: 'center',

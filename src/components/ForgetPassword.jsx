@@ -9,7 +9,7 @@ export default function ForgetPassword({
   const [seconds, setSeconds] = useState(0);
   const [message, setMessage] = useState('');
 
-  // Телефон нөмірін форматтау
+  
   const formatPhone = (value) => {
     let digits = value.replace(/\D/g, '');
 
@@ -46,7 +46,7 @@ export default function ForgetPassword({
     phoneDigits.length === 11 &&
     phoneDigits.startsWith('7');
 
-  // Таймер
+ 
   useEffect(() => {
     if (seconds <= 0) return;
 
@@ -57,7 +57,7 @@ export default function ForgetPassword({
     return () => clearTimeout(timer);
   }, [seconds]);
 
-  // Код сұрау
+  
   const handleSendCode = () => {
     if (!isPhoneValid) return;
 
@@ -69,14 +69,14 @@ export default function ForgetPassword({
     }
   };
 
-  // Кодты қайта сұрау
+  
   const handleResendCode = () => {
     if (!isPhoneValid || seconds > 0) return;
 
     setMessage('Кодты қайта сұрау жіберілді.');
     setSeconds(60);
 
-    // Нақты SMS жіберу қызметін осы жерге қосу керек
+    
   };
 
   return (
@@ -102,7 +102,7 @@ export default function ForgetPassword({
         boxShadow: '0 15px 50px rgba(168,17,218,0.12)',
       }}>
 
-        {/* АРТҚА ҚАЙТУ */}
+        
 
         <button
           onClick={onBack}
@@ -124,7 +124,7 @@ export default function ForgetPassword({
           ←
         </button>
 
-        {/* БЕЛГІШЕ */}
+        
 
         <div style={{
           width: 85,
@@ -141,7 +141,7 @@ export default function ForgetPassword({
           🔐
         </div>
 
-        {/* ТАҚЫРЫП */}
+        
 
         <h1 style={{
           fontSize: 32,
@@ -162,7 +162,7 @@ export default function ForgetPassword({
           телефон нөміріңізді енгізіңіз.
         </p>
 
-        {/* ТЕЛЕФОН НӨМІРІ */}
+        
 
         <label style={{
           display: 'block',
@@ -212,7 +212,7 @@ export default function ForgetPassword({
 
         </div>
 
-        {/* КОД СҰРАУ БАТЫРМАСЫ */}
+       
 
         <button
           onClick={handleSendCode}
@@ -234,7 +234,7 @@ export default function ForgetPassword({
           Алға →
         </button>
 
-        {/* ХАБАРЛАМА */}
+        
 
         {message && (
           <p style={{
@@ -247,7 +247,7 @@ export default function ForgetPassword({
           </p>
         )}
 
-        {/* ТӨМЕНГІ ЖАЗУ */}
+        
 
         <p style={{
           textAlign: 'center',

@@ -92,7 +92,7 @@ export default function ResetPassword({
         boxShadow: '0 15px 50px rgba(168,17,218,0.12)',
       }}>
 
-        {/* АРТҚА ҚАЙТУ */}
+      
 
         <button
           onClick={onBack}
@@ -114,7 +114,7 @@ export default function ResetPassword({
           ←
         </button>
 
-        {/* БЕЛГІШЕ */}
+        
 
         <div style={{
           width: 85,
@@ -131,7 +131,7 @@ export default function ResetPassword({
           🔐
         </div>
 
-        {/* ТАҚЫРЫП */}
+        
 
         <h1 style={{
           fontSize: 32,
@@ -179,7 +179,7 @@ export default function ResetPassword({
 
         </div>
 
-        {/* ҚҰПИЯСӨЗ ТАЛАПТАРЫ */}
+        
 
         <div style={{
           marginTop: 12,
@@ -225,7 +225,7 @@ export default function ResetPassword({
 
         </div>
 
-        {/* СӘЙКЕСТІГІН ТЕКСЕРУ */}
+        
 
         {confirmPassword.length > 0 && (
           <p style={{
@@ -240,7 +240,7 @@ export default function ResetPassword({
           </p>
         )}
 
-        {/* ЖАЛҒАСТЫРУ */}
+        
 
         <button
           onClick={handleContinue}
@@ -263,7 +263,7 @@ export default function ResetPassword({
           Құпиясөзді сақтау →
         </button>
 
-        {/* ТӨМЕНГІ ЖАЗУ */}
+        
 
         <p style={{
           textAlign: 'center',

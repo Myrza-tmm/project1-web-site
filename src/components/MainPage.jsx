@@ -5,8 +5,13 @@ export default function MainPage({
   onContinue,
   onProfile,
   onServices,
+  onSchedule,
+  onJournal,
+  onQR,
+  onTasks,
+  onExams,
+  onNotif,
 }) {
-  // Кірген адамды оқу
   const user = JSON.parse(localStorage.getItem('user') || 'null');
 
   return (
@@ -16,8 +21,6 @@ export default function MainPage({
       backgroundColor: '#F8F8FA',
       fontFamily: 'Arial, sans-serif',
     }}>
-
-      {/* ЖОҒАРҒЫ БӨЛІК */}
 
       <div style={{
         background: 'linear-gradient(120deg, #A811DA, #7900A8)',
@@ -73,8 +76,6 @@ export default function MainPage({
 
       </div>
 
-      {/* НЕГІЗГІ БӨЛІМ */}
-
       <div style={{
         width: '100%',
         maxWidth: 1400,
@@ -92,38 +93,11 @@ export default function MainPage({
           Модульдер
         </h2>
 
-        {/* НЕГІЗГІ КАРТОЧКАЛАР */}
-
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
           gap: 22,
         }}>
-
-          {/* ОНЛАЙН ТІРКЕЛУ */}
-
-          <button
-            onClick={onContinue}
-            style={moduleStyle}
-          >
-            <div style={iconStyle}>
-              📋
-            </div>
-
-            <div style={{ textAlign: 'left' }}>
-              <h3 style={moduleTitle}>
-                Онлайн тіркелу
-              </h3>
-
-              <p style={moduleText}>
-                Онлайн өтінім беру және тіркелу
-              </p>
-            </div>
-
-            <span style={arrowStyle}>→</span>
-          </button>
-
-          {/* СЕРВИСТЕР */}
 
           <button
             onClick={onServices}
@@ -148,8 +122,6 @@ export default function MainPage({
 
         </div>
 
-        {/* ҚОСЫМША МОДУЛЬДЕР */}
-
         <h2 style={{
           fontSize: 25,
           fontWeight: 800,
@@ -166,22 +138,41 @@ export default function MainPage({
           gap: 20,
         }}>
 
-          <div style={quickItem}>
+          <div onClick={onJournal} style={{ ...quickItem, cursor: 'pointer' }}>
             <span style={{ fontSize: 35 }}>📅</span>
             <h3 style={quickTitle}>Журнал</h3>
             <p style={quickText}>Оқу үлгерімі</p>
           </div>
 
-          <div style={quickItem}>
+          <div onClick={onSchedule} style={{ ...quickItem, cursor: 'pointer' }}>
             <span style={{ fontSize: 35 }}>🗓️</span>
             <h3 style={quickTitle}>Оқу кестесі</h3>
             <p style={quickText}>Сабақ кестесі</p>
           </div>
 
-          <div style={quickItem}>
+          <div onClick={onQR} style={{ ...quickItem, cursor: 'pointer' }}>
             <span style={{ fontSize: 35 }}>▦</span>
             <h3 style={quickTitle}>QR код</h3>
             <p style={quickText}>QR қызметі</p>
+          </div>
+
+          
+          <div onClick={onTasks} style={{ ...quickItem, cursor: 'pointer' }}>
+            <span style={{ fontSize: 35 }}>📝</span>
+            <h3 style={quickTitle}>Тапсырмалар</h3>
+            <p style={quickText}>СӨЖ / Тапсырмалар</p>
+          </div>
+
+          <div onClick={onExams} style={{ ...quickItem, cursor: 'pointer' }}>
+            <span style={{ fontSize: 35 }}>🎓</span>
+            <h3 style={quickTitle}>Емтихан кестесі</h3>
+            <p style={quickText}>Сессия кестесі</p>
+          </div>
+
+          <div onClick={onNotif} style={{ ...quickItem, cursor: 'pointer' }}>
+            <span style={{ fontSize: 35 }}>🔔</span>
+            <h3 style={quickTitle}>Хабарландырулар</h3>
+            <p style={quickText}>Хабарламалар</p>
           </div>
 
         </div>
@@ -191,8 +182,6 @@ export default function MainPage({
     </div>
   );
 }
-
-/* СТИЛЬДЕР */
 
 const moduleStyle = {
   width: '100%',

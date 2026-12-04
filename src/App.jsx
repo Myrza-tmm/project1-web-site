@@ -9,6 +9,19 @@ import SelectCity from './components/SelectCity';
 import MainPage from './components/MainPage';
 import ProfilePage from './components/ProfilePage';
 import Services from './components/Services';
+import Journal from './components/Journal';
+import Shedule from './components/Shedule';
+import PersonalInfo from './components/PersonalInfo';
+import Notifications from './components/Notifications';
+import Settings from './components/Settings';
+import Help from './components/Help';
+import GpaCalculator from './components/GpaCalculator';
+import Surveys from './components/Surveys';
+import Dormitory from './components/Dormitory';
+import Announcements from './components/Announcements';
+import QRScanner from './components/QRScanner';
+import Tasks from './components/Tasks';
+import Exams from './components/Exams';
 
 export default function App() {
   const [page, setPage] = useState('login');
@@ -20,7 +33,6 @@ export default function App() {
     }
   });
 
-  // LOGIN
   if (page === 'login') {
     return (
       <Login
@@ -35,7 +47,6 @@ export default function App() {
     );
   }
 
-  // REGISTRATION
   if (page === 'registration') {
     return (
       <Registration
@@ -45,7 +56,6 @@ export default function App() {
     );
   }
 
-  // SELECT CITY
   if (page === 'selectcity') {
     return (
       <SelectCity
@@ -55,7 +65,6 @@ export default function App() {
     );
   }
 
-  // MAIN PAGE
   if (page === 'mainpage') {
     return (
       <MainPage
@@ -63,16 +72,25 @@ export default function App() {
         onContinue={() => setPage('services')}
         onProfile={() => setPage('profile')}
         onServices={() => setPage('services')}
+        onSchedule={() => setPage('shedule')}
+        onJournal={() => setPage('journal')}
+        onQR={() => setPage('qr')}
+        onTasks={() => setPage('tasks')}
+        onExams={() => setPage('exams')}
+        onNotif={() => setPage('main-notif')}
       />
     );
   }
 
-  // PROFILE
   if (page === 'profile') {
     return (
       <ProfilePage
         user={user}
         onBack={() => setPage('mainpage')}
+        onPersonalInfo={() => setPage('personal')}
+        onNotifications={() => setPage('notifications')}
+        onSettings={() => setPage('settings')}
+        onHelp={() => setPage('help')}
         onLogout={() => {
           setUser(null);
           localStorage.removeItem('user');
@@ -82,16 +100,65 @@ export default function App() {
     );
   }
 
-  // SERVICES
+  if (page === 'personal') {
+    return <PersonalInfo user={user} onBack={() => setPage('profile')} />;
+  }
+
+  if (page === 'notifications') {
+    return <Notifications onBack={() => setPage('profile')} />;
+  }
+
+  
+  if (page === 'main-notif') {
+    return <Notifications onBack={() => setPage('mainpage')} />;
+  }
+
+  if (page === 'settings') {
+    return <Settings onBack={() => setPage('profile')} />;
+  }
+
+  if (page === 'help') {
+    return <Help onBack={() => setPage('profile')} />;
+  }
+
   if (page === 'services') {
     return (
       <Services
         onBack={() => setPage('mainpage')}
+        onGpa={() => setPage('gpa')}
+        onSurveys={() => setPage('surveys')}
+        onDorm={() => setPage('dorm')}
+        onNews={() => setPage('news')}
       />
     );
   }
 
-  // FORGET PASSWORD
+  if (page === 'gpa') return <GpaCalculator onBack={() => setPage('services')} />;
+  if (page === 'surveys') return <Surveys onBack={() => setPage('services')} />;
+  if (page === 'dorm') return <Dormitory onBack={() => setPage('services')} />;
+  if (page === 'news') return <Announcements onBack={() => setPage('services')} />;
+
+  if (page === 'shedule') {
+    return <Shedule onBack={() => setPage('mainpage')} />;
+  }
+
+  if (page === 'journal') {
+    return <Journal onBack={() => setPage('mainpage')} />;
+  }
+
+  
+  if (page === 'qr') {
+    return <QRScanner onBack={() => setPage('mainpage')} />;
+  }
+
+  if (page === 'tasks') {
+    return <Tasks onBack={() => setPage('mainpage')} />;
+  }
+
+  if (page === 'exams') {
+    return <Exams onBack={() => setPage('mainpage')} />;
+  }
+
   if (page === 'forget') {
     return (
       <ForgetPassword
@@ -101,7 +168,6 @@ export default function App() {
     );
   }
 
-  // NUMBER VERIFICATION
   if (page === 'verification') {
     return (
       <NumberVerification
@@ -111,7 +177,6 @@ export default function App() {
     );
   }
 
-  // RESET PASSWORD
   if (page === 'password') {
     return (
       <ResetPassword
