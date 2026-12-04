@@ -15,7 +15,7 @@ const pool = new Pool({
   port: 5432,
 });
 
-// ТІРКЕЛУ
+
 app.post('/api/register', async (req, res) => {
   const { name, phone, password, group } = req.body;
   try {
@@ -34,7 +34,7 @@ app.post('/api/register', async (req, res) => {
   }
 });
 
-// КІРУ
+
 app.post('/api/login', async (req, res) => {
   const { phone, password } = req.body;
   try {
