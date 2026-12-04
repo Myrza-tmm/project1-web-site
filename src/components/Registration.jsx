@@ -78,12 +78,12 @@ export default function Register({ onBack, onContinue }) {
     }
 
     if (!isAgreed) {
-      alert('Пайдалану шарттарына келісуіңіз керек!');
+      ('Пайдалану шарттарына келісуіңіз керек!');
       return;
     }
 
         try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, phone, password, group }),
